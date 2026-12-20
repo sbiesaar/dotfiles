@@ -153,12 +153,9 @@ cask "tolaria"
 cask "vorssaint"
 mas "Amphetamine", id: 937984704
 mas "Apple Configurator", id: 1037126344
-mas "Apps for Google App", id: 6504402138
 mas "Authenticator", id: 1538761576
 mas "Brother iPrint&Scan", id: 1193539993
 mas "CleanMyMac", id: 1339170533
-mas "Copilot 2", id: 6738511300
-mas "Dependo", id: 6502869012
 mas "Draw Things", id: 6444050820
 mas "DuckDuckGo", id: 663592361
 mas "GarageBand", id: 682658836
