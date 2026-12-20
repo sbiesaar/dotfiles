@@ -1,0 +1,30 @@
+# Load local API keys and secrets (never synced to Git)
+[ -f "$HOME/.secrets" ] && source "$HOME/.secrets"
+
+# Homebrew environment
+eval "$(/opt/homebrew/bin/brew shellenv)"
+setopt INTERACTIVE_COMMENTS
+
+# --- QGIS Environment (v3.42.1 with Python 3.9.5) ---
+export QGIS_PREFIX_PATH="/Applications/QGIS.app/Contents/MacOS"
+export PROJ_LIB="/Applications/QGIS.app/Contents/Resources/proj"
+alias qgispy='/Applications/QGIS.app/Contents/MacOS/bin/python3'
+
+# --- PATH ---
+export PATH="/Applications/QGIS.app/Contents/MacOS/bin:$HOME/.local/bin:$HOME/.antigravity/antigravity/bin:$HOME/.antigravity-ide/antigravity-ide/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+# --- Auto-activate Python venv when entering project folder ---
+cd() {
+  builtin cd "$@" && [[ -f .venv/bin/activate ]] && source .venv/bin/activate 2>/dev/null
+}
+
+# --- Docker CLI Completions ---
+fpath=("$HOME/.docker/completions" $fpath)
+autoload -Uz compinit && compinit
+
+# --- Aliases ---
+alias python=python3
+
+# OpenBrain shortcuts
+alias brain='claude -p "capture to local-brain:"'
+alias recall='claude -p "search local-brain for"'
